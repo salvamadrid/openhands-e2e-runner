@@ -1,0 +1,32 @@
+services:
+  openhands:
+    image: docker.openhands.dev/openhands/openhands:1.4
+    container_name: openhands-app
+    pull_policy: always
+    ports:
+      - "3000:3000"
+    environment:
+      AGENT_SERVER_IMAGE_REPOSITORY: ghcr.io/openhands/agent-server
+      AGENT_SERVER_IMAGE_TAG: 1.11.4-python
+      LOG_ALL_EVENTS: "true"
+
+      # Sandbox config (so the Code panel sees your mounted repo)
+      SANDBOX_USER_ID: ${SANDBOX_USER_ID:-1000}
+      SANDBOX_VOLUMES: ${HOST_WORKSPACE_PATH:-.}:/workspace/project:rw
+
+      # Optional direct provider keys (if you point OpenHands directly to providers)
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+
+      # Optional: bootstrap defaults to use a LiteLLM proxy
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:4000}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-litellm_proxy/smart-router}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${HOME}/.openhands:/.openhands
+      - ${HOST_WORKSPACE_PATH:-.}:/workspace/project:rw
+    restart: unless-stopped
+

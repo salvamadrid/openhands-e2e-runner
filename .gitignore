@@ -1,0 +1,22 @@
+.env
+.env.*
+!.env.example
+
+# Artifacts / snapshots
+artifacts/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Packaging build outputs
+build/
+dist/
+*.egg-info/
+
+# OS/editor
+.DS_Store
+.vscode/
+

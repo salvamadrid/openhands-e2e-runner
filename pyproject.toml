@@ -1,0 +1,18 @@
+[project]
+name = "openhands-e2e-runner"
+version = "0.1.0"
+description = "Generic E2E runner for OpenHands tasks with deterministic verification, git snapshots, and cost logging via LiteLLM."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "openhands-sdk",
+  "openhands-tools",
+]
+
+[project.scripts]
+oh-run = "openhands_e2e_runner.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+

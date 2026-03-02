@@ -1,0 +1,2 @@
+timestamp,ticket_id,mode,expected_complexity,routed_tier,routed_model,baseline_model,duration_min,latency_p95_s,total_cost_usd,status,tests_result,quality_score_1_5,decision,notes
+
